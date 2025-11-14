@@ -1,0 +1,14 @@
+define host {
+  use         linux-server
+  host_name   lamp-web
+  alias       LAMP Web Server
+  address     WEB_IP_PLACEHOLDER
+}
+
+define service {
+  use                     generic-service
+  host_name               lamp-web
+  service_description     HTTP Check
+  check_command           check_http
+}
+
